@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileToggle && navMenu) {
         mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('open');
+            const isOpen = navMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
             const icon = mobileToggle.querySelector('i');
             if (icon) {
                 icon.classList.toggle('fa-bars-staggered');
@@ -88,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 navMenu.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
                 const icon = mobileToggle.querySelector('i');
                 if (icon) {
                     icon.classList.add('fa-bars-staggered');
@@ -152,32 +154,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 5. Quick Message Starter Presets & Mailto Sync ---
-    const presetChips = document.querySelectorAll('.preset-chip');
+    // --- 5. Mailto Sync ---
     const nameInput = document.getElementById('name');
     const emailInput = document.getElementById('email');
     const subjectInput = document.getElementById('subject');
     const messageTextarea = document.getElementById('message');
     const directMailtoLink = document.getElementById('direct-mailto-link');
-
-    const presets = {
-        hiring: {
-            subject: "Data Science / ML Engineering Role Discussion",
-            message: "Hello Nibraas, we came across your portfolio and are impressed by your hands-on work in ML pipelines and computer vision. We'd love to explore discussing an open role with you."
-        },
-        collab: {
-            subject: "AI Project Collaboration Inquiry",
-            message: "Hi Nibraas, I'm working on an AI-driven initiative and would love to explore collaborating with you based on your background in Data Science and model deployment."
-        },
-        cv: {
-            subject: "Inquiry on AwareDrive & Edge Computer Vision",
-            message: "Hi Nibraas, I was reviewing your AwareDrive Driver Drowsiness project and would love to ask a few questions regarding your edge facial landmark tracking setup."
-        },
-        hello: {
-            subject: "Connecting / Hello from an Engineer",
-            message: "Hi Nibraas, just wanted to reach out and say hello! Great portfolio and impressive projects. Let's stay connected on LinkedIn/GitHub."
-        }
-    };
 
     function updateMailtoLink() {
         if (!directMailtoLink) return;
@@ -194,23 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (emailInput) emailInput.addEventListener('input', updateMailtoLink);
     if (subjectInput) subjectInput.addEventListener('input', updateMailtoLink);
     if (messageTextarea) messageTextarea.addEventListener('input', updateMailtoLink);
-
-    presetChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-            const presetKey = chip.getAttribute('data-preset');
-            if (presets[presetKey]) {
-                if (subjectInput) subjectInput.value = presets[presetKey].subject;
-                if (messageTextarea) {
-                    messageTextarea.value = presets[presetKey].message;
-                    messageTextarea.focus();
-                }
-                presetChips.forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                updateMailtoLink();
-                showToast("Message starter applied!");
-            }
-        });
-    });
 
     // --- 6. Instant Copy-to-Clipboard ---
     const copyButtons = document.querySelectorAll('.copy-btn');

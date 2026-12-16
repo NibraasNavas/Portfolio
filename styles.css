@@ -147,6 +147,7 @@ body {
     color: var(--text-primary);
     line-height: 1.65;
     overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     transition: background-color 0.4s ease, color 0.4s ease;
 }
@@ -1457,44 +1458,6 @@ img {
     background: var(--badge-morlet-bg);
 }
 
-/* Quick Inquiry Builder Chips */
-.preset-section-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.75rem;
-    display: block;
-}
-
-.message-presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.preset-chip {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-card);
-    color: var(--text-secondary);
-    padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.preset-chip:hover,
-.preset-chip.active {
-    background: var(--badge-morlet-bg);
-    border-color: var(--badge-morlet-border);
-    color: var(--text-accent-red);
-    transform: translateY(-1px);
-}
-
 /* Form Styles */
 .form-group {
     margin-bottom: 1.25rem;
@@ -1752,8 +1715,20 @@ img {
         box-shadow: var(--shadow-card);
     }
 
+    .nav-menu {
+        visibility: hidden;
+        transition: transform 0.4s ease, visibility 0.4s;
+    }
+
     .nav-menu.open {
         transform: translateY(0);
+        visibility: visible;
+    }
+
+    /* Keep the header inside narrow phones: logo, Resume and menu button only */
+    .theme-toggle-btn,
+    .nav-connect-btn {
+        display: none;
     }
 
     .mobile-toggle {
@@ -1778,5 +1753,31 @@ img {
 
     .case-body {
         padding: 1.75rem;
+    }
+}
+
+/* Spam honeypot for the contact form: hidden from people, filled by bots */
+.form-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Small phones: let grid children shrink so nothing pushes the page sideways */
+.hero-grid > *,
+.contact-grid-wrap > * {
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .contact-direct-card,
+    .contact-form-card {
+        padding: 1.5rem 1.15rem;
+    }
+
+    .channel-value {
+        overflow-wrap: anywhere;
     }
 }
