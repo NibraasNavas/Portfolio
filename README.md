@@ -38,4 +38,4 @@ This portfolio is hosted via **GitHub Pages** at:
 - **GitHub:** [@NibraasNavas](https://github.com/NibraasNavas)
 - **LinkedIn:** [nibraas-navas](https://linkedin.com/in/nibraas-navas)
 - **Email:** [nibraasnikz@gmail.com](mailto:nibraasnikz@gmail.com)
-- **Location:** Kerala, India
+- **Location:** Dubai, UAE
